@@ -63,6 +63,7 @@ src/
 │   ├── usePWAInstall.ts         # Hook per installazione PWA
 │   └── useStringList.ts         # Lista stringhe editabile (Persone/Causali)
 ├── components/
+│   ├── BackupSection.tsx        # Export/import impostazioni (JSON)
 │   ├── GoogleLogin.tsx          # Login Google (OAuth implicit flow)
 │   ├── GoogleLogout.tsx         # Logout Google
 │   ├── Header.tsx               # Barra in alto + ingranaggio impostazioni
@@ -83,6 +84,7 @@ src/
     ├── google-sheets.ts         # Sheets: lettura/scrittura celle
     ├── google-user.ts           # Profilo utente (userinfo)
     ├── persone.ts               # Attori (localStorage)
+    ├── settings-backup.ts       # Backup impostazioni: serializza, valida, applica
     ├── storage.ts               # Accesso safe a localStorage
     └── tipologie.ts             # Tipologie movimento + default
 ```

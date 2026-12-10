@@ -375,6 +375,25 @@ button:disabled {
   margin: 0 0 1rem;
 }
 
+/* Backup impostazioni */
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.backup-actions .ghost-btn {
+  font-size: 0.875rem;
+}
+
+.backup-summary {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
 /* Persone */
 .persone-add {
   display: flex;

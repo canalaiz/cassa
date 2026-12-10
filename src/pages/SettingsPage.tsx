@@ -13,6 +13,7 @@ import { getMe, getPersone, setMe, setPersone } from '../lib/persone';
 import { getCausali, setCausali } from '../lib/causali';
 import { useStringList } from '../hooks/useStringList';
 import StringListSection from '../components/StringListSection';
+import BackupSection from '../components/BackupSection';
 import {
   TIPOLOGIE,
   TIPO_CLASS,
@@ -26,6 +27,8 @@ interface SettingsPageProps {
   expiryDate: Date;
   onBack: () => void;
   onLogout: () => void;
+  /** Dopo un import delle impostazioni: la pagina va ricaricata */
+  onImported: () => void;
 }
 
 export default function SettingsPage({
@@ -33,6 +36,7 @@ export default function SettingsPage({
   expiryDate,
   onBack,
   onLogout,
+  onImported,
 }: SettingsPageProps) {
   const [spreadsheets, setSpreadsheets] = useState<SpreadsheetFile[]>([]);
   const [tabs, setTabs] = useState<SheetTab[]>([]);
@@ -381,6 +385,7 @@ export default function SettingsPage({
         onRemove={causaliList.remove}
       />
 
+      <BackupSection onImported={onImported} />
     </div>
   );
 }

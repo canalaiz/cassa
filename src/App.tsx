@@ -51,6 +51,9 @@ function AppContent() {
   // modalità modifica). Impostato da "Modifica" sulla card, azzerato
   // quando si entra dal "+" di nuovo movimento.
   const [editing, setEditing] = useState<EditableMovement | null>(null);
+  // Cambia dopo un import delle impostazioni: rimonta la pagina
+  // Impostazioni, che rilegge tutto da localStorage
+  const [settingsKey, setSettingsKey] = useState(0);
 
   // Navigazione = history del browser: ogni cambio di vista spinge un
   // entry, così "Torna" (e il tasto back del telefono) fanno un back
@@ -221,6 +224,7 @@ function AppContent() {
 
       {effView === 'settings' && user && expiryDate && (
         <SettingsPage
+          key={settingsKey}
           accessToken={user.access_token}
           expiryDate={expiryDate}
           onBack={goBack}
@@ -228,6 +232,7 @@ function AppContent() {
             setUser(null);
             saveJSON('cassa.auth_token', null);
           }}
+          onImported={() => setSettingsKey((k) => k + 1)}
         />
       )}
 
