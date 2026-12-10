@@ -1,0 +1,774 @@
+/* ── Colori ── */
+:root {
+  /* Testo */
+  --color-text: #1a1a1a;
+  --color-text-label: #374151;
+  --color-text-muted: #4b5563;
+  --color-text-subtle: #6b7280;
+  --color-text-disabled: #9ca3af;
+
+  /* Sfondo */
+  --color-bg: #fafafa;
+  --color-bg-surface: #fff;
+  --color-bg-subtle: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+
+  /* Bordi */
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-border-light: #f0f0f0;
+
+  /* Primario */
+  --color-header: #1565c0;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+
+  /* Accento (azione, persona-me active) */
+  --color-accent: #4338ca;
+  --color-accent-bg: #e0e7ff;
+  --color-accent-bg-hover: #c7d2fe;
+  --color-accent-hover-bg: #eef2f7;
+
+  /* Success / Danger */
+  --color-success: #166534;
+  --color-danger: #b91c1c;
+  --color-danger-btn: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-danger-subtle-bg: #fdf1f0;
+  --color-danger-subtle-border: #f0d3d0;
+  --color-danger-subtle-active: #f9e2e0;
+
+  /* Tipologie */
+  --color-prelievo-bg: #fbeae8;
+  --color-prelievo-border: #efc5c0;
+  --color-versamento-bg: #eaf4ec;
+  --color-versamento-border: #c2deca;
+  --color-spesa-bg: #f7f0e0;
+  --color-spesa-border: #e2cfa5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  background: var(--color-header);
+  color: var(--color-bg-surface);
+}
+
+.header-title {
+  grid-column: 2;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-bg-surface);
+}
+
+.header .icon-btn {
+  grid-column: 3;
+  justify-self: end;
+  color: var(--color-bg-surface);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Bottoni azione (riepilogo, nuovo movimento): sfondo circolare
+   più visibile per far capire che sono cliccabili */
+.action-btn {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+.action-btn:hover {
+  background: var(--color-accent-bg-hover);
+}
+
+/* Layout */
+.container {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  margin-bottom: 1rem;
+}
+
+.muted {
+  color: var(--color-text-subtle);
+  font-size: 0.875rem;
+}
+
+/* Home */
+.error {
+  color: var(--color-danger);
+  margin-bottom: 1rem;
+}
+
+.error code {
+  background: var(--color-danger-bg);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.token-info {
+  color: var(--color-text-subtle);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.unauthenticated {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.unauthenticated p {
+  margin-bottom: 1rem;
+}
+
+.google-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid #dadce0;
+  border-radius: 0.375rem;
+  background: var(--color-bg-surface);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #3c4043;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.google-login-btn:hover {
+  background: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.google-logout-btn {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: var(--color-bg-subtle);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.google-logout-btn:hover {
+  background: var(--color-border);
+}
+
+/* Settings */
+.back-btn {
+  margin-bottom: 1.25rem;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.back-btn:hover {
+  color: #111827;
+}
+
+.settings-section {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.settings-section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.field-row {
+  margin-top: 1rem;
+}
+
+.select-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Select: freccia custom staccata dal bordo destro */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 1rem 1rem;
+}
+
+.settings-section select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  background-color: var(--color-bg-surface);
+}
+
+.ghost-btn {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.375rem;
+  background: var(--color-bg-surface);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ghost-btn:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.save-row {
+  margin-top: 1rem;
+}
+
+.save-row.center {
+  display: flex;
+  justify-content: center;
+}
+
+.save-btn,
+.danger-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  color: var(--color-bg-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.save-btn {
+  background: var(--color-primary);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.danger-btn {
+  background: var(--color-danger-btn);
+}
+
+.danger-btn:hover {
+  background: var(--color-danger);
+}
+
+select:disabled,
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Nuovo movimento */
+/* Chip container (condiviso da causali e tipologie) */
+.causale-chips,
+.tipo-chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.causale-chips {
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.tipo-chips {
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.causale-chip {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-label);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.causale-chip:active {
+  background: var(--color-border);
+}
+
+.movement-form .field-row input,
+.movement-form .field-row select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  background-color: var(--color-bg-surface);
+}
+
+.field-label,
+.field-row label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-label);
+  margin-bottom: 0.25rem;
+}
+
+.success {
+  color: var(--color-success);
+  margin: 0 0 1rem;
+}
+
+/* Persone */
+.persone-add {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.persone-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.persone-empty {
+  margin-top: 0.75rem;
+}
+
+.persone-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.persone-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-bg-subtle);
+  font-size: 0.875rem;
+}
+
+.persona-me {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-disabled);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.persona-me:hover {
+  background: var(--color-accent-hover-bg);
+  color: var(--color-text-muted);
+}
+
+.persona-me.active {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+.persona-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.persona-remove {
+  border: none;
+  background: transparent;
+  color: var(--color-text-subtle);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.persona-remove:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+/* Estrazione: controlli */
+.extract-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.375rem;
+  margin: 1rem 0;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+}
+
+.extract-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.extract-select select {
+  padding: 0.5rem 2.25rem 0.5rem 0.625rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  background-color: var(--color-bg-surface);
+}
+
+.extract-summary { margin: 0.25rem 0; }
+
+.extract-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-disabled);
+  margin: 0 0 0.5rem;
+}
+
+/* Estrazione: card (mobile-first, visibili di default) */
+.extract-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.extract-cards li {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg-surface);
+  overflow: hidden;
+}
+
+.extract-cards li.open { border-color: var(--color-border-strong); }
+
+.extract-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'day person amount'
+    'day type   amount';
+  align-items: center;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.extract-cards li.open .extract-card-head { background: rgba(0, 0, 0, 0.04); }
+
+.extract-day {
+  grid-area: day;
+  align-self: stretch;
+  display: filter;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  margin-right: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.375rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.extract-person {
+  grid-area: person;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.extract-type {
+  grid-area: type;
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+  overflow-wrap: anywhere;
+}
+
+.extract-amount {
+  grid-area: amount;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.extract-card-body {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.extract-reason {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Azioni sulla card espansa: Modifica / Elimina */
+.extract-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.card-action-btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-label);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.card-action-btn:active {
+  background: var(--color-border);
+}
+
+.card-action-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.card-action-btn.danger {
+  background: var(--color-danger-subtle-bg);
+  border-color: var(--color-danger-subtle-border);
+  color: var(--color-danger);
+}
+
+.card-action-btn.danger:active {
+  background: var(--color-danger-subtle-active);
+}
+
+/* Modale */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--color-bg-surface);
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.modal-close {
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.modal-close:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.modal-body {
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Riepilogo Mensile: blocchi e tabella valori */
+.summary-block + .summary-block {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-block-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-label);
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.summary-table td {
+  padding: 0.5rem 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.summary-table tr + tr td {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.summary-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-table tr.summary-strong td {
+  font-weight: 700;
+}
+
+.summary-table tr.summary-strong:last-child td {
+  border-top: 2px solid var(--color-border);
+}
+
+/* Filtra per tipologia: chip toggle */
+.tipo-chip {
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-surface);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.tipo-chip.active {
+  opacity: 1;
+}
+
+.tipo-chip.active.tipo-prelievo {
+  background: var(--color-prelievo-bg);
+  border-color: var(--color-prelievo-border);
+}
+
+.tipo-chip.active.tipo-versamento {
+  background: var(--color-versamento-bg);
+  border-color: var(--color-versamento-border);
+}
+
+.tipo-chip.active.tipo-spesa {
+  background: var(--color-spesa-bg);
+  border-color: var(--color-spesa-border);
+}
+
+/* Colori card per tipologia (tonalità morbide) */
+.extract-cards li.tipo-prelievo {
+  background: var(--color-prelievo-bg);
+  border-color: var(--color-prelievo-border);
+}
+
+.extract-cards li.tipo-versamento {
+  background: var(--color-versamento-bg);
+  border-color: var(--color-versamento-border);
+}
+
+.extract-cards li.tipo-spesa {
+  background: var(--color-spesa-bg);
+  border-color: var(--color-spesa-border);
+}
