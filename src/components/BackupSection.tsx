@@ -3,10 +3,8 @@ import Modal from './Modal';
 import {
   Settings,
   applySettings,
-  canShareBackup,
   downloadBackup,
   parseBackup,
-  shareBackup,
 } from '../lib/settings-backup';
 
 interface BackupSectionProps {
@@ -16,25 +14,13 @@ interface BackupSectionProps {
 
 /**
  * Impostazioni → Backup: esporta le impostazioni del dispositivo in un
- * file JSON (download o condivisione) e le reimporta da file.
+ * file JSON scaricabile e le reimporta da file.
  * L'import è tutto o niente: file non valido → nessuna modifica.
  */
 export default function BackupSection({ onImported }: BackupSectionProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [canShare] = useState(canShareBackup);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<Settings | null>(null);
-
-  const handleShare = async () => {
-    setError(null);
-    try {
-      await shareBackup();
-    } catch (e) {
-      console.error(e);
-      const msg = e instanceof Error ? e.message : 'errore sconosciuto';
-      setError(`Condivisione non riuscita: ${msg}`);
-    }
-  };
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -69,11 +55,6 @@ export default function BackupSection({ onImported }: BackupSectionProps) {
         <button type="button" className="save-btn" onClick={downloadBackup}>
           Esporta
         </button>
-        {canShare && (
-          <button type="button" className="ghost-btn" onClick={handleShare}>
-            Condividi
-          </button>
-        )}
         <button
           type="button"
           className="ghost-btn"
@@ -84,7 +65,7 @@ export default function BackupSection({ onImported }: BackupSectionProps) {
         <input
           ref={fileInputRef}
           type="file"
-          accept=".json,.txt,application/json,text/plain"
+          accept=".json,application/json"
           onChange={handleFile}
           hidden
         />

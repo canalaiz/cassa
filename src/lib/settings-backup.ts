@@ -180,59 +180,16 @@ export function applySettings(s: Settings): void {
   setDefaultTipo(s.defaultTipo);
 }
 
-function downloadBlob(blob: Blob, fileName: string): void {
+/** Scarica il backup come file .json */
+export function downloadBackup(): void {
+  const blob = new Blob([serializeSettings()], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName;
+  a.download = `${backupBaseName()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   // Lascia al browser il tempo di avviare il download
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/** Scarica il backup come file .json */
-export function downloadBackup(): void {
-  const blob = new Blob([serializeSettings()], { type: 'application/json' });
-  downloadBlob(blob, `${backupBaseName()}.json`);
-}
-
-/**
- * File da passare a navigator.share. Chrome Android non condivide file
- * .json: si usa un .txt con lo stesso contenuto (l'import accetta entrambi).
- */
-function shareableBackupFile(): File | null {
-  if (typeof navigator.canShare !== 'function') return null;
-  const text = serializeSettings();
-  const candidates = [
-    new File([text], `${backupBaseName()}.json`, { type: 'application/json' }),
-    new File([text], `${backupBaseName()}.txt`, { type: 'text/plain' }),
-  ];
-  return candidates.find((f) => navigator.canShare({ files: [f] })) ?? null;
-}
-
-/** true se il dispositivo sa condividere il file di backup */
-export function canShareBackup(): boolean {
-  try {
-    return shareableBackupFile() !== null;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Apre il menu di condivisione del sistema con il file di backup.
- * Restituisce false se l'utente ha annullato.
- */
-export async function shareBackup(): Promise<boolean> {
-  const file = shareableBackupFile();
-  if (!file) throw new Error('condivisione non supportata');
-  try {
-    await navigator.share({ files: [file], title: 'Impostazioni Cassa' });
-    return true;
-  } catch (e) {
-    if (e instanceof DOMException && e.name === 'AbortError') return false;
-    throw e;
-  }
 }
