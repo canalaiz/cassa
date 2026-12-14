@@ -54,6 +54,7 @@ const EMPTY_SUMMARY: SummaryValues = {
   versamenti: null,
   prelievi: null,
   totaleFine: null,
+  speseExtra: null,
 };
 
 interface ExtractionPageProps {
@@ -135,6 +136,8 @@ export default function ExtractionPage({
         versamenti,
         prelievi,
         totaleFine: totaleInizio - spese + versamenti - prelievi,
+        // Extra: solo informativa, non entra nei calcoli di cassa
+        speseExtra: sumMese(raw, p, [TIPO.EXTRA]),
       });
       // Versamenti Mese: una riga per attore (Impostazioni → Persone)
       setPerPersona(flowsMesePerPersone(raw, p, getPersone()));
@@ -352,7 +355,7 @@ export default function ExtractionPage({
           ) : (
             <>
               <p className="extract-hint">
-                Tocca un movimento per vedere la causale.
+                Tocca un movimento per modificarlo o eliminarlo.
               </p>
 
               <ul className="extract-cards">
@@ -377,17 +380,22 @@ export default function ExtractionPage({
                       </span>
                       <span className="extract-person">
                         {r[OUT_PERSON]}
+                        <span className="extract-type">
+                          {' - '}
+                          {r[OUT_TYPE]}
+                        </span>
                       </span>
                       <span className="extract-amount">
                         {formatAmount(r[OUT_AMOUNT])}
                       </span>
-                      <span className="extract-type">{r[OUT_TYPE]}</span>
+                      {r[OUT_REASON] && (
+                        <span className="extract-reason">
+                          {r[OUT_REASON]}
+                        </span>
+                      )}
                     </button>
                     {expanded === ri && (
                       <div className="extract-card-body">
-                        <p className="extract-reason">
-                          {r[OUT_REASON] || '—'}
-                        </p>
                         <div className="extract-card-actions">
                           <button
                             type="button"

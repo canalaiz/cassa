@@ -6,11 +6,13 @@ export interface SummaryValues {
   versamenti: number | null;
   prelievi: number | null;
   totaleFine: number | null;
+  /** Spese di tipo Extra: fuori dai calcoli di cassa */
+  speseExtra: number | null;
 }
 
 const ROWS: {
   label: string;
-  key: keyof SummaryValues;
+  key: Exclude<keyof SummaryValues, 'speseExtra'>;
   strong?: boolean;
 }[] = [
   { label: 'Totale Inizio', key: 'totaleInizio', strong: true },
@@ -26,11 +28,15 @@ interface RiepilogoMensileProps {
   perPersona: { nome: string; valore: number }[];
 }
 
+const formatOrDash = (v: number | null): string =>
+  v === null ? '—' : formatEuro(v);
+
 /**
  * Riepilogo mensile:
  *  1) "Versamenti Mese": flusso netto per persona (Versamento + Spesa propri
  *     soldi − Prelievo, records del mese)
  *  2) "Totale Mese": totale inizio, spese, versamenti, prelievi, totale fine
+ *  3) "Spese Mese": spese di cassa + spese Extra (conteggiate a parte)
  */
 export default function RiepilogoMensile({
   values,
@@ -67,10 +73,36 @@ export default function RiepilogoMensile({
               return (
                 <tr key={row.key} className={row.strong ? 'summary-strong' : ''}>
                   <td>{row.label}</td>
-                  <td>{v === null ? '—' : formatEuro(v)}</td>
+                  <td>{formatOrDash(v)}</td>
                 </tr>
               );
             })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="summary-block">
+        <h3 className="summary-block-title">Spese Mese</h3>
+        <table className="summary-table">
+          <tbody>
+            <tr>
+              <td>Spese totali</td>
+              <td>{formatOrDash(values.spese)}</td>
+            </tr>
+            <tr>
+              <td>Spese extra</td>
+              <td>{formatOrDash(values.speseExtra)}</td>
+            </tr>
+            <tr className="summary-strong">
+              <td>Totale spese</td>
+              <td>
+                {formatOrDash(
+                  values.spese === null || values.speseExtra === null
+                    ? null
+                    : values.spese + values.speseExtra,
+                )}
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>

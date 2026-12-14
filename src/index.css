@@ -45,6 +45,8 @@
   --color-versamento-border: #c2deca;
   --color-spesa-bg: #f7f0e0;
   --color-spesa-border: #e2cfa5;
+  --color-extra-bg: #f1ecf7;
+  --color-extra-border: #d5c8e6;
 }
 
 *,
@@ -546,7 +548,7 @@ button:disabled {
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
     'day person amount'
-    'day type   amount';
+    'day reason amount';
   align-items: center;
   width: 100%;
   padding: 0.625rem 0.75rem;
@@ -563,7 +565,7 @@ button:disabled {
 .extract-day {
   grid-area: day;
   align-self: stretch;
-  display: filter;
+  display: flex;
   align-items: center;
   justify-content: center;
   min-width: 2.5rem;
@@ -582,8 +584,15 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Tipologia accanto al nome: stesso grigio della causale, più piccola */
 .extract-type {
-  grid-area: type;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+}
+
+.extract-reason {
+  grid-area: reason;
   font-size: 0.8125rem;
   color: var(--color-text-subtle);
   overflow-wrap: anywhere;
@@ -600,20 +609,11 @@ button:disabled {
   background: rgba(0, 0, 0, 0.04);
 }
 
-.extract-reason {
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-  overflow-wrap: anywhere;
-}
-
 /* Azioni sulla card espansa: Modifica / Elimina */
 .extract-card-actions {
   display: flex;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem 0.625rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .card-action-btn {
@@ -776,6 +776,11 @@ button:disabled {
   border-color: var(--color-spesa-border);
 }
 
+.tipo-chip.active.tipo-extra {
+  background: var(--color-extra-bg);
+  border-color: var(--color-extra-border);
+}
+
 /* Colori card per tipologia (tonalità morbide) */
 .extract-cards li.tipo-prelievo {
   background: var(--color-prelievo-bg);
@@ -790,4 +795,9 @@ button:disabled {
 .extract-cards li.tipo-spesa {
   background: var(--color-spesa-bg);
   border-color: var(--color-spesa-border);
+}
+
+.extract-cards li.tipo-extra {
+  background: var(--color-extra-bg);
+  border-color: var(--color-extra-border);
 }

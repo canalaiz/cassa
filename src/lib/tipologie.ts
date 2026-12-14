@@ -11,6 +11,8 @@ export const TIPO = {
   VERSAMENTO: 'Versamento',
   SPESA_PROPRI_SOLDI: 'Spesa propri soldi',
   SPESA_SOLDI_CASSA: 'Spesa soldi cassa',
+  /** Spesa conteggiata a parte: non entra in nessun calcolo di cassa */
+  EXTRA: 'Extra',
 } as const;
 
 export type Tipologia = (typeof TIPO)[keyof typeof TIPO];
@@ -21,6 +23,7 @@ export const TIPOLOGIE = [
   TIPO.VERSAMENTO,
   TIPO.SPESA_PROPRI_SOLDI,
   TIPO.SPESA_SOLDI_CASSA,
+  TIPO.EXTRA,
 ] as const satisfies readonly Tipologia[];
 
 /**
@@ -32,6 +35,7 @@ export const TIPO_CLASS: Record<Tipologia, string> = {
   [TIPO.VERSAMENTO]: 'tipo-versamento',
   [TIPO.SPESA_PROPRI_SOLDI]: 'tipo-spesa',
   [TIPO.SPESA_SOLDI_CASSA]: 'tipo-spesa',
+  [TIPO.EXTRA]: 'tipo-extra',
 };
 
 const DEFAULT_TIPO_KEY = 'cassa.default_tipo';
