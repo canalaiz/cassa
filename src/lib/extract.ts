@@ -12,6 +12,8 @@
  * le date come serial Sheets (giorni dal 1899-12-30), i numeri come numeri.
  */
 
+import { TIPO, Tipologia } from './tipologie';
+
 export type Cell = string | number;
 
 export const COL_TIMESTAMP = 0; // A
@@ -158,11 +160,11 @@ export function computeTotaleInizio(
     const tipo = String(row[COL_TYPE] ?? '').trim();
     const importo = toSerial(row[COL_AMOUNT]);
     if (importo === null) continue;
-    if (tipo === 'Versamento') {
+    if (tipo === TIPO.VERSAMENTO) {
       versamenti += importo;
-    } else if (tipo === 'Prelievo') {
+    } else if (tipo === TIPO.PRELIEVO) {
       prelievi += importo;
-    } else if (tipo === 'Spesa soldi cassa') {
+    } else if (tipo === TIPO.SPESA_SOLDI_CASSA) {
       speseCassa += importo;
     }
   }
@@ -180,7 +182,7 @@ export function computeTotaleInizio(
 export function sumMese(
   rawRows: Cell[][],
   { year, month }: ExtractParams,
-  tipi: readonly string[],
+  tipi: readonly Tipologia[],
 ): number {
   const start = Math.round(Date.UTC(year, month - 1, 1) / 86400000 + 25569);
   const end = Math.round(Date.UTC(year, month, 1) / 86400000 + 25569);
@@ -190,7 +192,7 @@ export function sumMese(
     const serial = toSerial(row[COL_DATE]);
     if (serial === null || serial < start || serial >= end) continue;
     const tipo = String(row[COL_TYPE] ?? '').trim();
-    if (!tipi.includes(tipo)) continue;
+    if (!(tipi as readonly string[]).includes(tipo)) continue;
     const importo = toSerial(row[COL_AMOUNT]);
     if (importo !== null) total += importo;
   }
@@ -227,9 +229,9 @@ export function flowsMesePerPersone(
     const tipo = String(row[COL_TYPE] ?? '').trim();
     const importo = toSerial(row[COL_AMOUNT]);
     if (importo === null) continue;
-    if (tipo === 'Versamento' || tipo === 'Spesa propri soldi') {
+    if (tipo === TIPO.VERSAMENTO || tipo === TIPO.SPESA_PROPRI_SOLDI) {
       totals.set(nome, totals.get(nome)! + importo);
-    } else if (tipo === 'Prelievo') {
+    } else if (tipo === TIPO.PRELIEVO) {
       totals.set(nome, totals.get(nome)! - importo);
     }
   }

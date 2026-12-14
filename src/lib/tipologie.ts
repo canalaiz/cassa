@@ -6,24 +6,32 @@ import { loadString, saveString } from './storage';
  * NB: la tipologia determina anche il verso del movimento (soldi usciti /
  * entrati). La mappatura arriverà in un secondo step.
  */
-export const TIPOLOGIE = [
-  'Prelievo',
-  'Versamento',
-  'Spesa propri soldi',
-  'Spesa soldi cassa',
-] as const;
+export const TIPO = {
+  PRELIEVO: 'Prelievo',
+  VERSAMENTO: 'Versamento',
+  SPESA_PROPRI_SOLDI: 'Spesa propri soldi',
+  SPESA_SOLDI_CASSA: 'Spesa soldi cassa',
+} as const;
 
-export type Tipologia = (typeof TIPOLOGIE)[number];
+export type Tipologia = (typeof TIPO)[keyof typeof TIPO];
+
+/** Tutte le tipologie, nell'ordine in cui compaiono nell'interfaccia */
+export const TIPOLOGIE = [
+  TIPO.PRELIEVO,
+  TIPO.VERSAMENTO,
+  TIPO.SPESA_PROPRI_SOLDI,
+  TIPO.SPESA_SOLDI_CASSA,
+] as const satisfies readonly Tipologia[];
 
 /**
  * Classe colore per tipologia (vedi index.css).
  * Le due "Spesa" condividono l'ocra (entrambe sono uscite).
  */
 export const TIPO_CLASS: Record<Tipologia, string> = {
-  Prelievo: 'tipo-prelievo',
-  Versamento: 'tipo-versamento',
-  'Spesa propri soldi': 'tipo-spesa',
-  'Spesa soldi cassa': 'tipo-spesa',
+  [TIPO.PRELIEVO]: 'tipo-prelievo',
+  [TIPO.VERSAMENTO]: 'tipo-versamento',
+  [TIPO.SPESA_PROPRI_SOLDI]: 'tipo-spesa',
+  [TIPO.SPESA_SOLDI_CASSA]: 'tipo-spesa',
 };
 
 const DEFAULT_TIPO_KEY = 'cassa.default_tipo';

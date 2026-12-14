@@ -13,7 +13,7 @@ import {
 } from '../lib/extract';
 import { getPersone } from '../lib/persone';
 import { getActiveSheet } from '../lib/active-sheet';
-import { TIPOLOGIE, TIPO_CLASS, Tipologia } from '../lib/tipologie';
+import { TIPO, TIPOLOGIE, TIPO_CLASS, Tipologia } from '../lib/tipologie';
 
 const MONTHS_IT = [
   'gennaio',
@@ -121,14 +121,14 @@ export default function ExtractionPage({
         // Totale fine  = Totale inizio − Spese + Versamenti − Prelievi
       const totaleInizio = computeTotaleInizio(raw, p);
       const spese = sumMese(raw, p, [
-        'Spesa soldi cassa',
-        'Spesa propri soldi',
+        TIPO.SPESA_SOLDI_CASSA,
+        TIPO.SPESA_PROPRI_SOLDI,
       ]);
       const versamenti = sumMese(raw, p, [
-        'Versamento',
-        'Spesa propri soldi',
+        TIPO.VERSAMENTO,
+        TIPO.SPESA_PROPRI_SOLDI,
       ]);
-      const prelievi = sumMese(raw, p, ['Prelievo']);
+      const prelievi = sumMese(raw, p, [TIPO.PRELIEVO]);
       setSummaryValues({
         totaleInizio,
         spese,
