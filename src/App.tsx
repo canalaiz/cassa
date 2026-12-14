@@ -20,7 +20,7 @@ interface PersistedToken {
 
 interface UserState {
   access_token: string;
-  expires_in: number;
+  expires_at: number; // timestamp assoluto
 }
 
 type View = 'home' | 'settings' | 'new';
@@ -38,7 +38,7 @@ function loadPersistedUser(): UserState | null {
   }
   return {
     access_token: stored.access_token,
-    expires_in: Math.floor((stored.expires_at - Date.now()) / 1000),
+    expires_at: stored.expires_at,
   };
 }
 
@@ -46,7 +46,16 @@ function AppContent() {
   const { canInstall, promptInstall } = usePWAInstall();
   const [user, setUser] = useState<UserState | null>(loadPersistedUser);
   const [view, setViewState] = useState<View>('home');
-  const [profile, setProfile] = useState<GoogleProfile | null>(null);
+  // Profilo legato al token con cui è stato caricato: con un altro token
+  // (o senza login) non vale più, senza bisogno di azzerarlo a mano
+  const [loadedProfile, setLoadedProfile] = useState<{
+    token: string;
+    profile: GoogleProfile | null;
+  } | null>(null);
+  const profile =
+    user && loadedProfile?.token === user.access_token
+      ? loadedProfile.profile
+      : null;
   // Movimento da modificare (se impostato, la pagina "nuovo" apre in
   // modalità modifica). Impostato da "Modifica" sulla card, azzerato
   // quando si entra dal "+" di nuovo movimento.
@@ -89,18 +98,16 @@ function AppContent() {
 
   // Carica il profilo (per il nome nell'header) al login
   useEffect(() => {
-    if (!user) {
-      setProfile(null);
-      return;
-    }
+    if (!user) return;
+    const token = user.access_token;
     let cancelled = false;
-    fetchGoogleProfile(user.access_token)
+    fetchGoogleProfile(token)
       .then((p) => {
-        if (!cancelled) setProfile(p);
+        if (!cancelled) setLoadedProfile({ token, profile: p });
       })
       .catch((e) => {
         console.error(e);
-        if (!cancelled) setProfile(null);
+        if (!cancelled) setLoadedProfile({ token, profile: null });
       });
     return () => {
       cancelled = true;
@@ -126,9 +133,7 @@ function AppContent() {
     );
   }
 
-  const expiryDate = user
-    ? new Date(Date.now() + user.expires_in * 1000)
-    : null;
+  const expiryDate = user ? new Date(user.expires_at) : null;
   const activeSheet = getActiveSheet();
 
   // Senza login la vista effettiva è sempre "home" (schermata di accesso)
@@ -169,11 +174,12 @@ function AppContent() {
           <section className="unauthenticated">
             <p>Accedi per interagire con Google Sheets.</p>
             <GoogleLogin onLogin={(tokenResponse) => {
-              setUser(tokenResponse);
-              saveJSON('cassa.auth_token', {
+              const token: UserState = {
                 access_token: tokenResponse.access_token,
                 expires_at: Date.now() + tokenResponse.expires_in * 1000,
-              });
+              };
+              setUser(token);
+              saveJSON('cassa.auth_token', token);
             }} />
             {canInstall && (
               <button

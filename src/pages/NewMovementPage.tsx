@@ -112,7 +112,7 @@ export default function NewMovementPage({
     return () => {
       cancelled = true;
     };
-  }, [accessToken, spreadsheetId, sheetTitle]);
+  }, [isEdit, accessToken, spreadsheetId, sheetTitle]);
 
   const importoNum = Number(importo);
   const canSave =

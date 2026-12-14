@@ -151,6 +151,9 @@ export default function ExtractionPage({
 
   useEffect(() => {
     if (!visible) return;
+    // Caricamento dati: loadData imposta subito lo stato di "loading",
+    // ed è voluto
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

@@ -22,6 +22,12 @@ import {
   setDefaultTipo,
 } from '../lib/tipologie';
 
+// Lock attivo solo se c'è un foglio completo salvato e il flag è impostato
+function isStoredLocked(): boolean {
+  const stored = getActiveSheet();
+  return Boolean(stored?.spreadsheetId && stored.sheetTitle) && getSheetLock();
+}
+
 interface SettingsPageProps {
   accessToken: string;
   expiryDate: Date;
@@ -43,17 +49,14 @@ export default function SettingsPage({
   const [loadingSpreadsheets, setLoadingSpreadsheets] = useState(false);
   const [loadingTabs, setLoadingTabs] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selection, setSelection] = useState<ActiveSheet | null>(null);
+  const [selection, setSelection] = useState<ActiveSheet | null>(() =>
+    getActiveSheet(),
+  );
   const [saved, setSaved] = useState(false);
   // Lock persistente (localStorage "cassa.sheet_lock"): governa se
   // chiamare Google per popolare le dropdown, se le dropdown sono
   // disattivate e se il bottone è "Sblocca" o "Imposta".
-  const [locked, setLockedState] = useState<boolean>(() => {
-    const stored = getActiveSheet();
-    return (
-      Boolean(stored?.spreadsheetId && stored.sheetTitle) && getSheetLock()
-    );
-  });
+  const [locked, setLockedState] = useState<boolean>(isStoredLocked);
   const setLocked = (v: boolean) => {
     setLockedState(v);
     setSheetLock(v);
@@ -135,11 +138,13 @@ export default function SettingsPage({
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    const stored = getActiveSheet();
-    setSelection(stored);
-    if (locked) {
+    if (isStoredLocked()) {
       return;
     }
+    const stored = getActiveSheet();
+    // Caricamento liste: refreshSpreadsheets imposta subito lo stato di
+    // "loading", ed è voluto
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshSpreadsheets();
     if (stored?.spreadsheetId) {
       loadTabs(stored.spreadsheetId);
